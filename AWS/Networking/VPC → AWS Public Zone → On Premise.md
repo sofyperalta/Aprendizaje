@@ -47,6 +47,30 @@ Una **VPN Connection** (*Site-to-Site VPN*) es la **conexión cifrada entre la V
 - **Sin redundancia por defecto:** una sola conexión es un punto único de fallo. Se suele añadir una segunda, o una VPN como respaldo.
 - **Coste:** se paga por hora de puerto y por la transferencia de datos de salida, que es más barata por GB que por Internet.
 
+### Customer or partner router
+
+Es el router que está en la *Direct Connect location* y **une la red on-premises con el router de AWS**. Es el extremo de tu lado en la conexión física.
+
+```
+Red on-premises ── Customer/Partner router ══ cross connect ══ Router de AWS ── VPC
+                   └─────────── Direct Connect location ───────────┘
+```
+
+- **Recibe el enlace** que llega desde la oficina o el centro de datos.
+- **Se conecta al router de AWS** con un cable de fibra dentro del mismo edificio, llamado *cross connect*.
+- **Intercambia rutas con AWS** mediante el protocolo **BGP**, para que cada lado sepa qué redes hay en el otro. Según el servicio del partner, esta parte puede hacerla un router de tu propia red.
+
+| | Customer router | Partner router |
+|---|---|---|
+| **De quién es** | Tuyo | De un partner de AWS, como un operador de telecomunicaciones |
+| **Quién lo mantiene** | Tú | El partner |
+| **Cuándo se usa** | Ya tienes equipos en esa *location* | No tienes presencia allí y contratas el enlace |
+| **Tipo de conexión habitual** | *Dedicated*: un puerto de AWS solo para ti | *Hosted*: el partner te da una parte de su conexión |
+
+> **No confundir con el Customer Gateway:** ese es el extremo on-premises de la **VPN**, que viaja por Internet. El customer or partner router forma parte de **Direct Connect**.
+
+**Para recordarlo:** AWS solo llega hasta su router en la *Direct Connect location*; el customer or partner router lleva la conexión desde ahí hasta tu red.
+
 ## VPN vs. Direct Connect
 
 | | VPN Connection | Direct Connect |
