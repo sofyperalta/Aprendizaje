@@ -38,3 +38,47 @@ A y C NO se comunican a través de B
 Para que A y C se comuniquen, necesitan su propio peering. Por eso se complica al crecer: conectar 10 VPC entre sí requiere 45 conexiones. Con muchas VPC suele ser mejor **Transit Gateway**, que las conecta a través de un punto central.
 
 **Para recordarlo:** VPC Peering es ideal para conectar **pocas VPC**, siempre de dos en dos, y **no es transitivo**.
+
+## Transit Gateway
+
+Un **Transit Gateway** (TGW) es un **punto central que conecta muchas VPC y redes locales** (*on-premises*). Cada VPC se conecta una sola vez al Transit Gateway, y este dirige el tráfico entre todas.
+
+> **Analogía:** si el peering es un camino privado entre dos urbanizaciones, el Transit Gateway es una rotonda central a la que se conectan todas.
+
+**Ejemplo:** una empresa con 20 VPC y una oficina que necesitan comunicarse entre sí.
+
+```
+        VPC A     VPC B
+           \       /
+        Transit Gateway
+           /       \
+        VPC C     Oficina (VPN)
+```
+
+### Cómo se configura
+
+1. Se crea el Transit Gateway en una región.
+2. Se conecta cada VPC mediante un ***attachment***, eligiendo una subred en cada zona de disponibilidad que se vaya a usar.
+3. En la tabla de rutas de cada VPC se añade una ruta hacia las demás redes a través del Transit Gateway.
+4. Los Security Groups y las Network ACL deben **permitir el tráfico** (ver [[Dentro de la VPC]]).
+
+### Características
+
+- **Es transitivo:** si A y C están conectadas al Transit Gateway, pueden comunicarse sin una conexión propia entre ellas.
+- **Tablas de rutas propias:** permiten decidir qué redes se comunican. Por ejemplo, aislar desarrollo de producción.
+- **Redes locales:** admite conexiones por VPN y Direct Connect.
+- **Entre cuentas y regiones:** se comparte con otras cuentas mediante AWS RAM. Es un servicio regional: para unir regiones se conectan dos Transit Gateway entre sí.
+- **Coste:** se paga por hora por cada conexión y por GB procesado.
+
+## VPC Peering vs. Transit Gateway
+
+| | VPC Peering | Transit Gateway |
+|---|---|---|
+| **Conexión** | Directa, de dos en dos | A través de un punto central |
+| **Transitivo** | No | Sí |
+| **Conectar 10 VPC entre sí** | 45 conexiones | 10 conexiones |
+| **Redes locales (VPN, Direct Connect)** | No | Sí |
+| **Coste** | Solo la transferencia de datos | Por hora por conexión y por GB procesado |
+| **Ideal para** | Pocas VPC | Muchas VPC o redes híbridas |
+
+**Para recordarlo:** pocas VPC y menor coste → **VPC Peering**. Muchas VPC o conexión con redes locales → **Transit Gateway**.

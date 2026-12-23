@@ -31,13 +31,13 @@ Crea una **interfaz de red (ENI) con una IP privada** dentro de tu subred, y tus
 
 ## Gateway Endpoint vs. Interface Endpoint
 
-| | Gateway Endpoint | Interface Endpoint |
-|---|---|---|
-| **Servicios** | Solo S3 y DynamoDB | La mayoría de servicios de AWS, y de terceros |
-| **Cómo funciona** | Ruta en la tabla de rutas | Interfaz de red con IP privada |
-| **Security Groups** | No se le asocian | Sí |
-| **Acceso desde fuera de la VPC** (peering, VPN) | No | Sí |
-| **Coste** | Gratis | Por hora y por GB procesado |
+|                                                 | Gateway Endpoint          | Interface Endpoint                            |
+| ----------------------------------------------- | ------------------------- | --------------------------------------------- |
+| **Servicios**                                   | Solo S3 y DynamoDB        | La mayoría de servicios de AWS, y de terceros |
+| **Cómo funciona**                               | Ruta en la tabla de rutas | Interfaz de red con IP privada                |
+| **Security Groups**                             | No se le asocian          | Sí                                            |
+| **Acceso desde fuera de la VPC** (peering, VPN) | No                        | Sí                                            |
+| **Coste**                                       | Gratis                    | Por hora y por GB procesado                   |
 
 **Para recordarlo:** S3 o DynamoDB desde la propia VPC → **Gateway** (gratis). Casi todo lo demás → **Interface**.
 
