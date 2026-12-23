@@ -1,4 +1,4 @@
-# Networking externo
+# VPC → Internet
 
 Componentes que conectan una [[VPC]] con Internet: el **Internet Gateway**, para entrar y salir, y el **NAT**, solo para salir.
 
@@ -15,7 +15,7 @@ Un **Internet Gateway** (IGW) es el componente que **conecta una [[VPC]] con Int
 1. Que la VPC tenga un Internet Gateway **conectado**.
 2. Que la tabla de rutas de su subred tenga una **ruta hacia él** (`0.0.0.0/0` → Internet Gateway). Esto es lo que hace *pública* a la subred.
 3. Que el recurso tenga una **IP pública**.
-4. Que el Security Group y la Network ACL **permitan el tráfico** (ver [[Networking interno]]).
+4. Que el Security Group y la Network ACL **permitan el tráfico** (ver [[Dentro de la VPC]]).
 
 ### Características
 
@@ -57,4 +57,4 @@ Servidor (subred privada) → NAT (subred pública) → Internet Gateway → Int
 
 **Para recordarlo:** si deben poder **entrar desde Internet**, usa un Internet Gateway; si el recurso solo necesita **salir**, usa un NAT.
 
-Ver también: [[VPC]] y [[Networking interno]].
+Ver también: [[VPC]] y [[Dentro de la VPC]].
