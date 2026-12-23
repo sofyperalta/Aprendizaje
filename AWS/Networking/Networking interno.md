@@ -1,4 +1,4 @@
-# Seguridad de red
+# Networking interno
 
 Dentro de una [[VPC]] hay dos firewalls que controlan qué tráfico entra y sale: los **Security Groups**, que protegen cada recurso, y las **Network ACL**, que protegen la subred completa.
 
