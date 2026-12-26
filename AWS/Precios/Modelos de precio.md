@@ -20,10 +20,30 @@ Formas de contratar y pagar las instancias **EC2** (servidores virtuales).
 - **Reserved Instances vs. Capacity Reservations:** la primera sirve para **ahorrar**; la segunda, para **asegurar capacidad**, sin descuento por sí sola.
 - **Dedicated Instances vs. Dedicated Hosts:** las dos usan hardware dedicado, pero solo con **Dedicated Hosts** ves y controlas el servidor físico, algo necesario para licencias por *socket* o por núcleo.
 
+## Convertible RI vs. Savings Plans
+
+Los dos exigen un compromiso de 1 o 3 años. Cambia **a qué te comprometes** y cómo te adaptas si tus necesidades varían.
+
+- **Convertible Reserved Instance:** te comprometes a una **configuración de instancia**, pero puedes **intercambiarla** por otra de valor igual o mayor.
+- **Savings Plans:** te comprometes a un **gasto por hora**, y el descuento se aplica **automáticamente** a lo que uses.
+
+> **Analogía:** la Convertible RI es un abono para una clase de gimnasio que puedes cambiar por otra en recepción. Savings Plans es un bono de dinero que gastas en la clase que quieras.
+
+| | Standard RI | Convertible RI | Compute Savings Plans |
+|---|---|---|---|
+| **Te comprometes a** | Una instancia concreta | Una instancia intercambiable | Un gasto por hora |
+| **Descuento máximo** | 72 % | 66 % | 66 % |
+| **Cambiar de familia** (de `m5` a `c5`) | No | Sí, con un intercambio | Sí, automático |
+| **Cambiar de región** | No | No | Sí, automático |
+| **Cubre Fargate y Lambda** | No | No | Sí |
+
+> También existe **EC2 Instance Savings Plans**: descuenta hasta el 72 %, pero te limita a una familia de instancias en una región.
+
 **Para recordarlo:**
 
 - **Sin compromiso** → On-Demand
 - **1 o 3 años, instancias concretas** → Reserved
+- **1 o 3 años, con opción de intercambiar** → Convertible RI
 - **1 o 3 años, gasto por hora** → Savings Plans
 - **Lo más barato, se puede interrumpir** → Spot
 - **Garantizar capacidad** → Capacity Reservations
