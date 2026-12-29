@@ -21,9 +21,12 @@ Herramientas de AWS para **escribir, compilar, publicar y supervisar** aplicacio
 
 ## Cómo encajan
 
-```
-CodeCommit (guarda) → CodeBuild (compila y prueba) → publicación → X-Ray (supervisa)
-└─────────── CodePipeline (automatiza) ────────────┘
+```mermaid
+flowchart LR
+    subgraph P["CodePipeline automatiza"]
+        C["CodeCommit<br/>guarda"] --> B["CodeBuild<br/>compila y prueba"] --> D["Publicación"]
+    end
+    D --> X["X-Ray<br/>supervisa"]
 ```
 
 **Para recordarlo:**

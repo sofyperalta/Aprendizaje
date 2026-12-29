@@ -85,16 +85,19 @@ AWS incluye una **VPC por defecto** en cada región, lista para usar. Una **VPC 
 
 ## Ejemplo sencillo
 
-```
-Internet
-   │
-Internet Gateway
-   │
-┌──┴───────────── VPC 10.0.0.0/16 ──────────────┐
-│  Subred pública            Subred privada     │
-│  10.0.1.0/24               10.0.2.0/24        │
-│  Servidor web  ─────────→  Base de datos      │
-└───────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    U["Usuarios en<br/>Internet"] <--> IGW["Internet<br/>Gateway"]
+    subgraph VPC["VPC 10.0.0.0/16"]
+        subgraph PUB["Subred pública 10.0.1.0/24"]
+            WEB["Servidor web"]
+        end
+        subgraph PRI["Subred privada 10.0.2.0/24"]
+            DB[("Base de datos")]
+        end
+    end
+    IGW <--> WEB
+    WEB --> DB
 ```
 
 Los usuarios llegan al servidor web desde Internet, pero la base de datos solo es accesible desde dentro de la VPC.

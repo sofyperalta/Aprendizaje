@@ -29,11 +29,13 @@ Formas de conectar varias [[VPC]] entre sí de manera privada.
 
 ### No es transitivo
 
+```mermaid
+flowchart LR
+    A["VPC A"] <-->|peering| B["VPC B"]
+    B <-->|peering| C["VPC C"]
 ```
-VPC A ←──peering──→ VPC B ←──peering──→ VPC C
 
-A y C NO se comunican a través de B
-```
+Aunque las dos estén conectadas a B, **A y C no se comunican a través de ella**.
 
 Para que A y C se comuniquen, necesitan su propio peering. Por eso se complica al crecer: conectar 10 VPC entre sí requiere 45 conexiones. Con muchas VPC suele ser mejor **Transit Gateway**, que las conecta a través de un punto central.
 
@@ -47,12 +49,12 @@ Un **Transit Gateway** (TGW) es un **punto central que conecta muchas VPC y rede
 
 **Ejemplo:** una empresa con 20 VPC y una oficina que necesitan comunicarse entre sí.
 
-```
-        VPC A     VPC B
-           \       /
-        Transit Gateway
-           /       \
-        VPC C     Oficina (VPN)
+```mermaid
+flowchart TD
+    A["VPC A"] <--> T(("Transit<br/>Gateway"))
+    B["VPC B"] <--> T
+    T <--> C["VPC C"]
+    T <-->|VPN| O["Oficina"]
 ```
 
 ### Cómo se configura

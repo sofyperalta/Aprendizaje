@@ -11,6 +11,24 @@ Guardan los datos en **memoria RAM** en lugar de disco, por lo que responden en 
 - **Memcached:** más sencillo, multihilo y pensado para una caché simple.
 - **Uso:** la aplicación debe gestionar la caché en su código (qué guardar, cuándo leerlo y cuándo invalidarlo).
 
+Así funciona el uso más habitual:
+
+```mermaid
+sequenceDiagram
+    participant A as Aplicación
+    participant C as ElastiCache
+    participant B as Base de datos
+    A->>C: ¿Tienes este dato?
+    alt Está en la caché
+        C-->>A: Sí, aquí está
+    else No está en la caché
+        C-->>A: No
+        A->>B: Consulta
+        B-->>A: Dato
+        A->>C: Lo guarda para la próxima vez
+    end
+```
+
 **Ideal para:** resultados de consultas frecuentes, sesiones de usuario y rankings en tiempo real.
 
 ## DynamoDB Accelerator (DAX)

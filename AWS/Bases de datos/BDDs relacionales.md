@@ -16,6 +16,22 @@ Pensadas para el día a día de una aplicación: muchas operaciones pequeñas y 
 
 La diferencia está en **cuándo se confirma la escritura** a la aplicación.
 
+```mermaid
+sequenceDiagram
+    participant A as Aplicación
+    participant P as Principal
+    participant R as Réplica
+    Note over A,R: Síncrona: espera a la réplica
+    A->>P: Escribe
+    P->>R: Copia el dato
+    R-->>P: Copiado
+    P-->>A: Confirmado
+    Note over A,R: Asíncrona: no espera
+    A->>P: Escribe
+    P-->>A: Confirmado
+    P->>R: Copia el dato después
+```
+
 |                                | Síncrona                                | Asíncrona                           |
 | ------------------------------ | --------------------------------------- | ----------------------------------- |
 | **Confirma la escritura**      | Cuando la réplica también tiene el dato | En cuanto lo guarda la principal    |

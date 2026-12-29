@@ -6,8 +6,15 @@ Cómo conectar una [[VPC]] con una red **on-premises**, es decir, la red local d
 
 **Ejemplo:** los empleados de una oficina necesitan acceder a una aplicación interna que está en una subred privada.
 
-```
-VPC → Virtual Private Gateway ══ túneles VPN (Internet) ══ Customer Gateway → Red on-premises
+```mermaid
+flowchart LR
+    subgraph AWS["AWS"]
+        V["VPC"] <--> G["Virtual Private<br/>Gateway"]
+    end
+    subgraph OP["On-premises"]
+        C["Customer<br/>Gateway"] <--> R["Red local"]
+    end
+    G <==>|"VPN cifrada<br/>por Internet"| C
 ```
 
 ## Virtual Private Gateway
@@ -51,9 +58,13 @@ Una **VPN Connection** (*Site-to-Site VPN*) es la **conexión cifrada entre la V
 
 Es el router que está en la *Direct Connect location* y **une la red on-premises con el router de AWS**. Es el extremo de tu lado en la conexión física.
 
-```
-Red on-premises ── Customer/Partner router ══ cross connect ══ Router de AWS ── VPC
-                   └─────────── Direct Connect location ───────────┘
+```mermaid
+flowchart LR
+    R["Red<br/>on-premises"] <--> C
+    subgraph DX["Direct Connect location"]
+        C["Customer or<br/>partner router"] <==>|cross connect| A["Router<br/>de AWS"]
+    end
+    A <--> V["VPC"]
 ```
 
 - **Recibe el enlace** que llega desde la oficina o el centro de datos.

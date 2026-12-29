@@ -14,8 +14,14 @@ Servicios de AWS para **reunir, preparar, analizar y visualizar datos**.
 
 ## Cómo encajan
 
-```
-Kinesis (recoge) → S3 (guarda) → Glue (prepara) → Athena o Redshift (analiza) → Quick (muestra)
+```mermaid
+flowchart LR
+    K["Kinesis<br/>recoge"] --> S[("S3<br/>guarda")]
+    S --> G["Glue<br/>prepara"]
+    G --> A["Athena<br/>analiza"]
+    G --> R["Redshift<br/>analiza"]
+    A --> Q["Quick<br/>muestra"]
+    R --> Q
 ```
 
 ## Athena vs. Redshift

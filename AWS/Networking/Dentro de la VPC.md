@@ -4,6 +4,19 @@ Dentro de una [[VPC]] hay dos firewalls que controlan qué tráfico entra y sale
 
 > **Analogía:** en una urbanización privada, la Network ACL es el control de acceso de cada calle, y el Security Group es la cerradura de cada casa.
 
+## Recorrido del tráfico
+
+Lo que llega desde fuera de la subred debe pasar **los dos** controles:
+
+```mermaid
+flowchart LR
+    T["Tráfico de entrada"] --> N{"Network ACL<br/>de la subred"}
+    N -->|Permite| S{"Security Group<br/>del recurso"}
+    S -->|Permite| R["Instancia EC2"]
+    N -->|Deniega| X["Bloqueado"]
+    S -->|No lo permite| X
+```
+
 ## Security Group
 
 Es un firewall **a nivel de recurso**: se asocia a instancias EC2, bases de datos RDS, balanceadores, etc.

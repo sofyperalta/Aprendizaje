@@ -5,6 +5,17 @@
 
 > **Analogía:** SNS es como un grupo de avisos, donde un mensaje llega a todos los que se han unido. SES es como una empresa de correo, que entrega cartas con tu diseño a cada cliente.
 
+Así reparte SNS un mensaje:
+
+```mermaid
+flowchart LR
+    M["Mensaje"] --> T(("Topic"))
+    T --> E["Email"]
+    T --> S["SMS"]
+    T --> L["Lambda"]
+    T --> Q["SQS"]
+```
+
 ## Versus
 
 | | SNS | SES |

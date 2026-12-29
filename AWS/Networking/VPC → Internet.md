@@ -33,8 +33,17 @@ Un **Internet Gateway** (IGW) es el componente que **conecta una [[VPC]] con Int
 
 ### Cómo funciona
 
-```
-Servidor (subred privada) → NAT (subred pública) → Internet Gateway → Internet
+```mermaid
+flowchart LR
+    subgraph VPC["VPC"]
+        subgraph PRI["Subred privada"]
+            S["Servidor"]
+        end
+        subgraph PUB["Subred pública"]
+            N["NAT Gateway"]
+        end
+    end
+    S --> N --> I["Internet Gateway"] --> W["Internet"]
 ```
 
 1. El servidor envía la petición, y la tabla de rutas de su subred la dirige al NAT.

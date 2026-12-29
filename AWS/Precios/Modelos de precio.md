@@ -14,6 +14,25 @@ Formas de contratar y pagar las instancias **EC2** (servidores virtuales).
 | **Dedicated Instances**   | Instancias en hardware **que no compartes con otros clientes**                                            | Una planta solo para ti, sin elegir habitación                         | Requisitos de aislamiento                              |
 | **Dedicated Hosts**       | Un **servidor físico completo** para ti, con control sobre él                                             | Alquilas el edificio entero                                            | **Licencias propias** (BYOL) o normativas estrictas    |
 
+## ¿Cuál elegir?
+
+```mermaid
+flowchart TD
+    A{"¿Necesitas hardware<br/>no compartido?"}
+    A -->|Sí| B{"¿Licencias propias o<br/>control del servidor?"}
+    B -->|Sí| DH["Dedicated Hosts"]
+    B -->|No| DI["Dedicated Instances"]
+    A -->|No| C{"¿Se puede<br/>interrumpir?"}
+    C -->|Sí| SP["Spot Instances"]
+    C -->|No| D{"¿Uso estable durante<br/>1 o 3 años?"}
+    D -->|No| OD["On-Demand"]
+    D -->|Sí| E{"¿A qué te<br/>comprometes?"}
+    E -->|Configuración de instancia| RI["Reserved Instances"]
+    E -->|Gasto por hora| SV["Savings Plans"]
+```
+
+**Capacity Reservations** no aparece porque responde a otra pregunta: si necesitas **garantizar capacidad**, se añade aparte.
+
 ## Parejas que se confunden
 
 - **Reserved Instances vs. Savings Plans:** con Reserved te comprometes a una **configuración de instancia**; con Savings Plans, a un **gasto por hora** (por ejemplo, 10 $/hora). El tipo *Compute Savings Plans* es el más flexible: descuenta hasta el 66 % y también cubre **Fargate y Lambda**.

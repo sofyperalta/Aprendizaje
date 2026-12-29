@@ -10,9 +10,11 @@ Un **VPC endpoint** es una **conexión privada entre tu VPC y esos servicios**. 
 
 **Ejemplo:** un servidor en una subred privada necesita guardar archivos en S3.
 
-```
-Sin endpoint:  Servidor → NAT Gateway → Internet Gateway → S3
-Con endpoint:  Servidor → VPC endpoint → S3
+```mermaid
+flowchart LR
+    S["Servidor en<br/>subred privada"] -->|Sin endpoint| N["NAT Gateway"]
+    N --> I["Internet Gateway"] --> S3[("S3")]
+    S ==>|Con endpoint| E["VPC endpoint"] ==> S3
 ```
 
 - **Seguridad:** el tráfico se queda en la red de AWS, y puedes limitar el acceso con políticas (*endpoint policies*).
