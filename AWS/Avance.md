@@ -2,15 +2,15 @@
 
 Seguimiento de mi repaso del curso **AWS Cloud Practitioner Essentials**.
 
-**Avance total: 15 %** (6 de 39 estrellas)
+**Avance total: 23 %** (9 de 39 estrellas)
 
-`███░░░░░░░░░░░░░░░░░`
+`█████░░░░░░░░░░░░░░░`
 
 | #   | Módulo                                                  | Avance | Finalización | Observación |
 | --- | ------------------------------------------------------- | ------ | ------------ | ----------- |
 | 1   | Introduction to the Cloud                               | ⭐⭐⭐    | 29/12/2026   |             |
 | 2   | Compute in the Cloud                                    | ⭐⭐⭐    | 29/12/2026   |             |
-| 3   | Exploring Compute Services                              | ☆☆☆    |              |             |
+| 3   | Exploring Compute Services                              | ⭐⭐⭐ | 29/12/2026   |             |
 | 4   | Going Global                                            | ☆☆☆    |              |             |
 | 5   | Networking                                              | ☆☆☆    |              |             |
 | 6   | Storage                                                 | ☆☆☆    |              |             |
